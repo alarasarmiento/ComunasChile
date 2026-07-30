@@ -1,0 +1,16 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+launchSettings.local.json
+
+## Serilog logs
+logs/
+*.log
+
+## Rider
+.idea/
+*.DotSettings.user

@@ -1,0 +1,45 @@
+@model IReadOnlyList<ComunasChile.Web.Models.RegionVm>
+@{
+    ViewData["Title"] = "Regiones";
+    var totalRegiones = Model.Count;
+    var totalComunas = Model.Sum(r => r.CantidadComunas);
+}
+
+<div class="page-header">
+    <div>
+        <div class="meta">Territorio</div>
+        <h1>Regiones de Chile</h1>
+        <p class="subtitle">Seleccione una region para revisar sus comunas y actualizar los datos censales asociados.</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <span class="chip">Regiones · <b>&nbsp;@totalRegiones</b></span>
+        <span class="chip accent">Comunas · <b>&nbsp;@totalComunas</b></span>
+    </div>
+</div>
+
+<div class="card-grid">
+    @{ var contador = 0; }
+    @foreach (var region in Model)
+    {
+        contador++;
+        var idx = contador.ToString("00");
+        var idRegion = region.IdRegion;
+        <a class="region-card" asp-controller="Region" asp-action="Detalle" asp-route-id="@idRegion" aria-label="Ver comunas de @region.Region">
+            <div class="index">R · @idx</div>
+            <div class="name">@region.Region</div>
+            <div class="stat"><span class="dim">comunas:&nbsp;</span> <b>@region.CantidadComunas</b></div>
+            <div class="arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+            </div>
+        </a>
+    }
+</div>
+
+@if (totalRegiones == 0)
+{
+    <div class="surface mt-3 text-center">
+        <p class="muted mb-0">No hay regiones disponibles.</p>
+    </div>
+}

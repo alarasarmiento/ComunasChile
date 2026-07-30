@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Error";
+    Layout = "_Layout";
+    var reason = ViewBag.Reason as string;
+    var apiOffline = reason == "api_offline";
+}
+
+<div class="page-header">
+    <div>
+        <div class="meta">@(apiOffline ? "API no disponible" : "Error")</div>
+        <h1>@(apiOffline ? "El servicio API no responde" : "Algo salio mal")</h1>
+        <p class="subtitle">
+            @if (apiOffline)
+            {
+                <text>El proyecto <span class="chip accent">ComunasChile.Api</span> no esta corriendo o no es alcanzable en la direccion configurada.</text>
+            }
+            else
+            {
+                <text>Ocurrio un problema procesando la solicitud. El evento fue registrado en el log del servidor.</text>
+            }
+        </p>
+    </div>
+    <a class="btn primary" asp-controller="Region" asp-action="Index">Reintentar</a>
+</div>
+
+@if (apiOffline)
+{
+    <div class="surface">
+        <h3 style="margin-top:0">Como iniciar el API</h3>
+        <p class="muted">Abre una terminal en la carpeta de la solucion y ejecuta uno de estos comandos:</p>
+
+        <div class="vstack" style="gap:.5rem; margin-top:1rem">
+            <details class="editor" open>
+                <summary class="hstack" style="cursor:pointer">
+                    <span class="chip accent">RECOMENDADO</span>
+                    <b>Levantar API y Web juntos</b>
+                </summary>
+                <pre style="margin:.6rem 0 0; padding:.7rem 1rem; background:var(--bg-0); border-radius:8px; overflow-x:auto"><code>.\start.ps1</code></pre>
+                <div class="form-hint">Espera 10-15 segundos y refresca esta pagina.</div>
+            </details>
+
+            <details class="editor">
+                <summary class="hstack" style="cursor:pointer">
+                    <span class="chip">manual</span>
+                    <b>Solo el API</b>
+                </summary>
+                <pre style="margin:.6rem 0 0; padding:.7rem 1rem; background:var(--bg-0); border-radius:8px; overflow-x:auto"><code>cd src\ComunasChile.Api
+dotnet run</code></pre>
+                <div class="form-hint">Deberia responder en <a href="http://localhost:5080/health" target="_blank" rel="noopener">http://localhost:5080/health</a>.</div>
+            </details>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="hstack" style="flex-wrap:wrap; gap:.5rem">
+            <span class="chip">API esperado en: <b>&nbsp;http://localhost:5080</b></span>
+            <span class="chip">Config: <b>&nbsp;appsettings.json > ApiSettings:BaseUrl</b></span>
+        </div>
+    </div>
+}
+else
+{
+    <div class="surface">
+        <p class="muted mb-0">Si el problema persiste, contacta al administrador con el identificador de la solicitud (visible en los logs).</p>
+    </div>
+}

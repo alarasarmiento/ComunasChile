@@ -1,0 +1,69 @@
+@model IReadOnlyList<ComunasChile.Web.Models.ComunaVm>
+@{
+    var region = (ComunasChile.Web.Models.RegionVm)ViewBag.Region;
+    ViewData["Title"] = region.Region;
+}
+
+<div class="page-header">
+    <div>
+        <div class="meta">Region · @region.IdRegion.ToString("00")</div>
+        <h1>@region.Region</h1>
+        <p class="subtitle">Listado de comunas registradas. Haz clic en una comuna para revisar y actualizar su informacion.</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a class="btn ghost" asp-controller="Region" asp-action="Index">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            Regiones
+        </a>
+        <span class="chip">Comunas · <b>&nbsp;@Model.Count</b></span>
+    </div>
+</div>
+
+<div class="surface">
+    <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+        <div class="form-modern" style="flex:1; min-width:220px">
+            <input type="search" placeholder="Buscar comuna..." data-search="#tablaComunas" aria-label="Buscar comuna" />
+        </div>
+        <span class="chip accent">Region ID: @region.IdRegion</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table-modern" id="tablaComunas">
+            <thead>
+                <tr>
+                    <th style="width:40%">Comuna</th>
+                    <th class="text-end">Superficie (km²)</th>
+                    <th class="text-end">Poblacion</th>
+                    <th class="text-end">Densidad</th>
+                    <th style="width:120px" class="text-end">Accion</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>
+                        <div class="hstack">
+                            <span style="width:8px;height:8px;border-radius:50%;background:var(--accent-2);"></span>
+                            <strong>@c.Comuna</strong>
+                        </div>
+                    </td>
+                    <td class="text-end">@(c.InformacionAdicional?.Superficie?.ToString("N1") ?? "—")</td>
+                    <td class="text-end">@(c.InformacionAdicional?.Poblacion?.ToString("N0") ?? "—")</td>
+                    <td class="text-end">@(c.InformacionAdicional?.Densidad?.ToString("N1") ?? "—")</td>
+                    <td class="text-end">
+                        <a class="btn ghost" asp-controller="Comuna" asp-action="Editar" asp-route-idRegion="@c.IdRegion" asp-route-idComuna="@c.IdComuna">
+                            Editar
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+                        </a>
+                    </td>
+                </tr>
+            }
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="5" class="text-center muted py-4">No hay comunas asociadas a esta region.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

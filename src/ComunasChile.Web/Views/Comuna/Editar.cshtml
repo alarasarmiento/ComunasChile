@@ -1,0 +1,73 @@
+@model ComunasChile.Web.Models.ComunaVm
+@{
+    ViewData["Title"] = $"Editar comuna · {Model.Comuna}";
+}
+
+<div class="page-header">
+    <div>
+        <div class="meta">Region · @Model.Region · Comuna</div>
+        <h1>@Model.Comuna</h1>
+        <p class="subtitle">Actualiza el nombre y la informacion adicional (superficie, poblacion y densidad).</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+        <a class="btn ghost" asp-controller="Region" asp-action="Detalle" asp-route-id="@Model.IdRegion">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            Volver
+        </a>
+    </div>
+</div>
+
+<div class="surface" style="max-width: 780px">
+    <form asp-controller="Comuna" asp-action="Editar" asp-route-idRegion="@Model.IdRegion" asp-route-idComuna="@Model.IdComuna" method="post" class="form-modern vstack" novalidate>
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="IdComuna" />
+        <input type="hidden" asp-for="IdRegion" />
+        <input type="hidden" asp-for="Region" />
+        <input type="hidden" asp-for="Activo" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div>
+            <label asp-for="Comuna"></label>
+            <input asp-for="Comuna" maxlength="150" autocomplete="off" />
+            <span asp-validation-for="Comuna" class="text-danger"></span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-grid">
+            <div>
+                <label asp-for="InformacionAdicional.Superficie"></label>
+                <input asp-for="InformacionAdicional.Superficie" type="number" step="0.01" min="0" />
+                <span asp-validation-for="InformacionAdicional.Superficie" class="text-danger"></span>
+                <div class="form-hint">Kilometros cuadrados</div>
+            </div>
+            <div>
+                <label asp-for="InformacionAdicional.Poblacion"></label>
+                <input asp-for="InformacionAdicional.Poblacion" type="number" step="1" min="0" />
+                <span asp-validation-for="InformacionAdicional.Poblacion" class="text-danger"></span>
+                <div class="form-hint">Numero de habitantes</div>
+            </div>
+            <div>
+                <label asp-for="InformacionAdicional.Densidad"></label>
+                <input asp-for="InformacionAdicional.Densidad" type="number" step="0.01" min="0" />
+                <span asp-validation-for="InformacionAdicional.Densidad" class="text-danger"></span>
+                <div class="form-hint">Habitantes por km²</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a class="btn ghost" asp-controller="Region" asp-action="Detalle" asp-route-id="@Model.IdRegion">Cancelar</a>
+            <button type="submit" class="btn primary">
+                Guardar cambios
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
